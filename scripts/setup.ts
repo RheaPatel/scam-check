@@ -29,18 +29,22 @@ const output = new Writable({
 async function prompt(question: string, secret = false): Promise<string> {
   const rl = createInterface({ input: process.stdin, output, terminal: process.stdin.isTTY });
   rl.on("SIGINT", () => process.exit(130));
-  process.stdout.write(question);
+  // readline redraws its own line, so it must be the one to print a visible question.
+  if (secret) process.stdout.write(question);
   hidden = secret;
   const cancelled = () => {
     console.log('\nSetup stopped. Run "npm run setup" again; your answers are saved.');
     process.exit(1);
   };
   rl.once("close", cancelled);
-  const answer = await rl.question("");
+  const answer = await rl.question(secret ? "" : question);
   rl.off("close", cancelled);
   hidden = false;
   rl.close();
-  if (secret) process.stdout.write("\n");
+  if (secret) {
+    // Nothing shows while typing, so confirm what arrived without revealing it.
+    process.stdout.write(answer ? `(received ${answer.trim().length} characters)\n` : "\n");
+  }
   return answer.trim();
 }
 
@@ -133,8 +137,10 @@ async function main() {
     key: "GROQ_API_KEY", label: "Groq API key", secret: true,
     help: "Sign up at https://console.groq.com (no card needed) and create a key under API Keys.",
     check: async (key) => {
+      if (!key.startsWith("gsk_")) return "Groq keys start with gsk_. Copy the key again and paste it once (Cmd+V), then press Enter.";
       const res = await fetch(`${PROVIDERS.groq.baseUrl}/models`, { headers: { authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(15_000) });
-      if (!res.ok) return "Groq rejected the key.";
+      if (res.status === 401) return "Groq rejected the key. Create a new one and copy it with the Copy button.";
+      if (!res.ok) return `Groq answered with an error (HTTP ${res.status}). Try again in a minute.`;
       const available = new Set(((await res.json()) as { data: { id: string }[] }).data.map((m) => m.id));
       const missing = Object.values(modelsFor(env)).filter((m) => !available.has(m));
       return missing.length ? `Groq no longer offers: ${missing.join(", ")}. See "If a model is retired" in the README.` : null;
