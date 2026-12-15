@@ -15,6 +15,10 @@ export const privacy = page("Scam Check privacy policy", `<h1>Privacy policy</h1
 <li>A one-way hash of the sender's phone number, their language choice, whether they have been welcomed, and a daily usage count.</li>
 <li>For one hour, short codes naming why a message was flagged, so "why" can be answered.</li>
 <li>Logs contain counts and verdicts only, never message content.</li></ul>
+<h2>The browser extension</h2>
+<ul><li>It only acts when you click its button or choose "Check with Scam Check" from the right-click menu. It does not read your pages or browsing in the background.</li>
+<li>When you click "Check this page" it takes one screenshot of the visible tab. You can crop it first; only the part you choose is sent to check. Right-click checks send only the link or text you picked.</li>
+<li>It stores only your settings (reply language and, if you change it, the server address) in Chrome's sync storage.</li></ul>
 <h2>Who it is shared with</h2>
 <p>To answer, a message is sent to Groq (the AI model, with digits such as OTPs, card and account numbers masked first) and links may be checked with Google Web Risk and domain registration records. Messages travel through Meta's WhatsApp Business Platform. Nothing is sold or used for advertising.</p>
 <h2>Deleting your data</h2>

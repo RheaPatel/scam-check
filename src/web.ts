@@ -78,15 +78,22 @@ export function challengeOk(token: string, nonce: string, visitor: string, salt:
   return { ok: powZeros(token, nonce) >= Number(bits), id };
 }
 
-function sameOrigin(c: Context): boolean {
-  const origin = c.req.header("origin");
+/** This site, or the Scam Check browser extension (any, or only the IDs in WEB_EXTENSION_IDS). */
+export function allowedOrigin(origin: string | undefined, host: string | undefined, extensionIds = process.env.WEB_EXTENSION_IDS): boolean {
   if (!origin) return true; // Non-browser clients still need a solved challenge.
   try {
-    return new URL(origin).host === c.req.header("host");
+    const url = new URL(origin);
+    if (url.protocol === "chrome-extension:") {
+      const ids = (extensionIds ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+      return !ids.length || ids.includes(url.host);
+    }
+    return url.host === host;
   } catch {
     return false;
   }
 }
+
+const sameOrigin = (c: Context) => allowedOrigin(c.req.header("origin"), c.req.header("host"));
 
 /** One looked-up fact, with the public page where anyone can confirm it. Never links to the suspicious site itself. */
 export interface Fact { text: string; source?: { label: string; href: string } }
