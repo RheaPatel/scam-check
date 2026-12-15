@@ -1,4 +1,4 @@
-import { runChecks, liveServices, type Services } from "./checks.js";
+import { runChecks, liveServices, type LinkReport, type Services } from "./checks.js";
 import * as reader from "./reader.js";
 import { redact } from "./redact.js";
 import { reasonFromFlags, t, verdictReply } from "./replies.js";
@@ -7,7 +7,7 @@ import { decide } from "./verdict.js";
 
 export type CheckResult =
   | { kind: "not_a_check" }
-  | { kind: "verdict"; verdict: Verdict; flags: FlagCode[]; reply: string };
+  | { kind: "verdict"; verdict: Verdict; flags: FlagCode[]; reply: string; reason: string; unreadable: boolean; links: LinkReport[] };
 
 export interface Deps {
   extract: typeof reader.extract;
@@ -41,5 +41,5 @@ export async function check(text: string, image: Image | undefined, lang: Lang, 
   const reason = judgement && judgement.verdict === verdict ? redact(judgement.reason) : reasonFromFlags(lang, flags);
   let reply = verdictReply(lang, verdict, reason, flags);
   if (flags.includes("asks_secret")) reply += `\n\n${t.neverShare[lang]}`;
-  return { kind: "verdict", verdict, flags, reply };
+  return { kind: "verdict", verdict, flags, reply, reason, unreadable, links: report.links };
 }

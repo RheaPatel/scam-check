@@ -4,6 +4,8 @@ A WhatsApp number your parents can forward a suspicious message, link or screens
 
 It can be wrong. It never says a message is definitely safe.
 
+There is also a **web page** at `/try` on your deployment: paste a message or a screenshot in a browser and get the same answer, with a "What I checked" list that links to public sources (ICANN, Google Safe Browsing, the real company's site). It works without WhatsApp, so you can use it while Meta's setup is pending.
+
 ## Set it up
 
 You need a computer with [Node.js](https://nodejs.org) 22 or newer, and about half an hour, mostly for Meta's screens.
@@ -42,6 +44,11 @@ This deploys a copy to your own Vercel account.
 - **Groq free plan:** about 30 requests a minute, 1,000 a day and 8,000 tokens a minute per model (see your account's Limits page). Plenty for a family; several screenshots within a minute may get "try again".
 - **Vercel Hobby** is for non-commercial use. **Upstash** free plan is enough.
 - **Meta:** test number is free. Read the WhatsApp Business Solution Terms on AI providers before opening it beyond family; keep the bot single-purpose.
+
+## The web page
+- Open `https://<your-deployment>/try`. Anyone with the link can use it.
+- Protected by a one-time challenge the browser solves (a fraction of a second), a same-origin check and a hidden honeypot field, plus limits: `WEB_LIMIT_PER_VISITOR` (default 20 a day) and `WEB_LIMIT_PER_DAY` (default 200 a day in total).
+- Optional footer credit: `SITE_AUTHOR` (your name) and `SITE_LINKS` (`LinkedIn|https://...,X|https://...`).
 
 ## Privacy
 Messages and screenshots are held in memory for one check and never stored or logged. The database holds a hashed phone number, language, daily count and, for one hour, the names of the warning signs (for "why"). `STOP` removes them.
