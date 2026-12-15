@@ -116,3 +116,13 @@ describe("author line", () => {
     expect(renderPage()).not.toContain("Made by");
   });
 });
+
+describe("extension origin", () => {
+  it("allows the extension, optionally only listed IDs", async () => {
+    const { allowedOrigin } = await import("../src/web.js");
+    expect(allowedOrigin("chrome-extension://abc", "site.example", "")).toBe(true);
+    expect(allowedOrigin("chrome-extension://abc", "site.example", "abc,def")).toBe(true);
+    expect(allowedOrigin("chrome-extension://zzz", "site.example", "abc")).toBe(false);
+    expect(allowedOrigin("https://evil.example", "site.example", "")).toBe(false);
+  });
+});

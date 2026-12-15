@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Scam Check settings</title><link rel="stylesheet" href="popup.css">
+<style>body{width:auto;max-width:520px;margin:32px auto;padding:0 20px}input{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text)}label{display:block;font-weight:600;margin:16px 0 6px}#msg{color:var(--muted);margin-top:10px}</style></head>
+<body><h1>Scam Check settings</h1>
+<p class="sub">Most people don't need to change anything here.</p>
+<label for="server">Scam Check server</label>
+<input id="server" type="url" placeholder="https://scam-check-5dce31.vercel.app">
+<p class="sub" style="margin-top:6px">Only change this if you run your own copy of Scam Check. Leave it empty for the default.</p>
+<div class="row"><button id="save" class="primary">Save</button><button id="reset" class="ghost">Use default</button></div>
+<p id="msg" role="status"></p>
+<script type="module" src="options.js"></script></body></html>

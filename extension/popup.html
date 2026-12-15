@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Scam Check</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><img src="icons/32.png" alt="" width="20" height="20"><span>Scam Check</span>
+<select id="lang" aria-label="Reply language"><option value="en">English</option><option value="hi">हिंदी</option></select></header>
+
+<section id="home">
+  <h1>Is this a scam?</h1>
+  <p class="sub">Take a screenshot of this tab and check it. You can crop out anything private first.</p>
+  <button id="shot" class="primary">Check this page</button>
+  <p class="tip">Or right-click a link or selected text and choose <b>Check with Scam Check</b>.</p>
+</section>
+
+<section id="crop" hidden>
+  <p class="sub">Drag to select just the message, or check the whole screenshot.</p>
+  <div id="stage"><img id="img" alt="Screenshot of this tab"><div id="sel"></div></div>
+  <div class="row"><button id="back" class="ghost">Cancel</button><span class="spacer"></span><button id="checkAll" class="ghost">Whole screenshot</button><button id="checkSel" class="primary" disabled>Check selection</button></div>
+</section>
+
+<section id="busy" hidden><ul id="steps"></ul></section>
+<section id="out" role="status" aria-live="polite" hidden></section>
+
+<footer>Nothing is stored. Only what you choose is sent to check. <a id="privacy" target="_blank">Privacy</a> · <a href="options.html" target="_blank">Settings</a></footer>
+<script type="module" src="popup.js"></script>
+</body></html>

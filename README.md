@@ -4,6 +4,16 @@ A WhatsApp number your parents can forward a suspicious message, link or screens
 
 It can be wrong. It never says a message is definitely safe.
 
+## Use it now (no setup)
+
+| | |
+|---|---|
+| **Web page** | [scam-check-5dce31.vercel.app/try](https://scam-check-5dce31.vercel.app/try): paste a message, link or screenshot |
+| **Chrome extension** | In review on the Chrome Web Store. The link goes here when it's live. Until then: open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the [`extension`](extension) folder. |
+| **WhatsApp** | Not open to the public. Each family runs its own copy (below). |
+
+These are run by the author: free, nothing you check is stored ([privacy](https://scam-check-5dce31.vercel.app/privacy)). Want your own copy? Read on.
+
 There is also a **web page** at `/try` on your deployment: paste a message or a screenshot in a browser and get the same answer, with a "What I checked" list that links to public sources (ICANN, Google Safe Browsing, the real company's site). It works without WhatsApp, so you can use it while Meta's setup is pending.
 
 ## Set it up
