@@ -23,7 +23,7 @@ const header: Record<Verdict, Record<Lang, string>> = {
   not_sure: { en: "🟡 *Not sure, don't act yet.*", hi: "🟡 *पक्का नहीं, अभी कुछ न करें।*" },
 };
 
-const advice: Record<Verdict, Record<Lang, string>> = {
+export const advice: Record<Verdict, Record<Lang, string>> = {
   likely_scam: { en: "Don't click, reply or pay. Delete it.", hi: "क्लिक न करें, जवाब न दें, पैसे न भेजें। इसे मिटा दें।" },
   looks_fine: { en: "I can be wrong. Never share OTPs or PINs with anyone.", hi: "मुझसे गलती हो सकती है। OTP या PIN किसी को न बताएँ।" },
   not_sure: { en: "Don't click or pay. Call the company or person on a number you already trust.", hi: "क्लिक या भुगतान न करें। कंपनी या व्यक्ति को पहले से पता भरोसेमंद नंबर पर फ़ोन करें।" },
@@ -39,6 +39,10 @@ export function verdictReply(lang: Lang, verdict: Verdict, reason: string, flags
 
 export function reasonFromFlags(lang: Lang, flags: FlagCode[]): string {
   return flags.slice(0, 2).map((f) => flagText[f][lang]).join(" ");
+}
+
+export function flagLines(lang: Lang, flags: FlagCode[]): string[] {
+  return flags.map((f) => flagText[f][lang]);
 }
 
 export function whyReply(lang: Lang, flags: FlagCode[]): string {

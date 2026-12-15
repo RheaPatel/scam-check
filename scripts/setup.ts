@@ -61,6 +61,8 @@ interface Field {
 }
 
 async function ask(field: Field): Promise<void> {
+  // Saved answers are not asked again. To replace one: npm run setup -- --change
+  if (env[field.key] && !process.argv.includes("--change")) return console.log(`\n✓ ${field.label}: already saved`);
   console.log(`\n${field.help}`);
   for (;;) {
     const keep = env[field.key] ? " (Enter keeps the saved one)" : field.optional ? " (Enter to skip)" : "";
