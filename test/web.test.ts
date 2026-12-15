@@ -110,7 +110,7 @@ describe("author line", () => {
   it("comes from settings and is escaped", async () => {
     const { authorFromEnv, renderPage } = await import("../src/web-page.js");
     const html = renderPage(authorFromEnv({ SITE_AUTHOR: "A <b>", SITE_LINKS: "LinkedIn|https://x.example/in/a,Bad|javascript:alert(1)" }));
-    expect(html).toContain("Made by A &#60;b&#62;");
+    expect(html).toContain("Made by <b>A &#60;b&#62;</b>");
     expect(html).toContain('href="https://x.example/in/a"');
     expect(html).not.toContain("javascript:");
     expect(renderPage()).not.toContain("Made by");

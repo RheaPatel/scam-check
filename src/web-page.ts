@@ -60,7 +60,7 @@ details.checked summary{cursor:pointer;font-weight:600;color:var(--text);border-
 #steps li .m{position:absolute;left:0;top:.35em;width:12px;height:12px;border-radius:50%;border:2px solid var(--line)}
 #steps li.on{color:var(--text)}#steps li.on .m{border-color:var(--accent);border-right-color:transparent;animation:s .8s linear infinite}
 #steps li.done .m{background:var(--accent);border-color:var(--accent)}
-.by{display:flex;align-items:center;gap:12px;margin-bottom:14px;color:var(--text);font-size:14px}
+.by{display:flex;flex-direction:column;gap:4px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line);color:var(--text);font-size:14px}
 .by a{color:var(--accent);text-decoration:none}.by a:hover{text-decoration:underline}
 footer{margin-top:48px;font-size:13px;color:var(--muted)}footer a{color:inherit}
 .vh{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -181,9 +181,11 @@ export function authorFromEnv(env: Record<string, string | undefined> = process.
 }
 
 export function renderPage(author?: Author): string {
-  const parts = [author ? `Made by ${esc(author.name)}` : "", ...(author?.links ?? []).map((l) => `<a href="${esc(l.href)}" rel="me noopener" target="_blank">${esc(l.label)}</a>`),
-    `<a href="https://github.com/RheaPatel/scam-check" rel="noopener" target="_blank">Open source on GitHub</a>`].filter(Boolean);
-  return pageTemplate.replace("{{BY}}", `<div class="by">${parts.join(" · ")}</div>`);
+  const link = (href: string, label: string, rel = "noopener") => `<a href="${esc(href)}" rel="${rel}" target="_blank">${esc(label)}</a>`;
+  const repo = link("https://github.com/RheaPatel/scam-check", "Open source on GitHub");
+  if (!author) return pageTemplate.replace("{{BY}}", `<div class="by">${repo}</div>`);
+  const contact = author.links.length ? `<span>Questions or feedback? Reach me on ${author.links.map((l) => link(l.href, l.label, "me noopener")).join(" or ")}.</span>` : "";
+  return pageTemplate.replace("{{BY}}", `<div class="by"><span>Made by <b>${esc(author.name)}</b></span>${contact}<span>${repo}</span></div>`);
 }
 
 export const page = renderPage();
